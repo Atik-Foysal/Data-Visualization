@@ -1,0 +1,175 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.report{padding:1.5rem 0;max-width:900px;margin:0 auto}
+.section{margin-bottom:2.5rem}
+.section-title{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:1rem;padding-bottom:8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.5rem}
+.kpi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.kpi-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.kpi-value{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.kpi-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.chart-wrap{position:relative;width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px;font-size:12px;color:var(--color-text-secondary)}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem}
+.card h3{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md);margin-left:6px}
+.badge-a{background:#e6f1fb;color:#185fa5}
+.badge-b{background:#faeeda;color:#854f0b}
+.rival-table{width:100%;font-size:13px;border-collapse:collapse}
+.rival-table th{font-weight:500;font-size:12px;color:var(--color-text-secondary);text-align:left;padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.rival-table td{padding:7px 8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+.rival-table tr:last-child td{border-bottom:none}
+.win-a{background:#e6f1fb;color:#185fa5;border-radius:3px;padding:1px 6px;font-size:11px}
+.win-b{background:#faeeda;color:#854f0b;border-radius:3px;padding:1px 6px;font-size:11px}
+.sat-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sat-label{font-size:12px;color:var(--color-text-secondary);width:80px;flex-shrink:0}
+.bar-bg{flex:1;height:10px;background:var(--color-background-secondary);border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px}
+.sat-score{font-size:12px;font-weight:500;color:var(--color-text-primary);width:32px;text-align:right}
+.tab-btns{display:flex;gap:8px;margin-bottom:12px}
+.tab-btn{font-size:12px;padding:4px 12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);cursor:pointer;background:transparent;color:var(--color-text-secondary)}
+.tab-btn.active{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent}
+</style>
+<div class="report">
+  <h2 style="font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px">Airbus vs Boeing — full fleet report</h2>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1.5rem">Model popularity · competitive pairs · passenger satisfaction · long-haul performance</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Airbus in-service</div><div class="kpi-value">9,800+</div><div class="kpi-sub">aircraft worldwide</div></div>
+    <div class="kpi"><div class="kpi-label">Boeing in-service</div><div class="kpi-value">10,200+</div><div class="kpi-sub">aircraft worldwide</div></div>
+    <div class="kpi"><div class="kpi-label">Most popular jet</div><div class="kpi-value">A320neo</div><div class="kpi-sub">9,500+ orders all-time</div></div>
+    <div class="kpi"><div class="kpi-label">Best-selling Boeing</div><div class="kpi-value">737 MAX</div><div class="kpi-sub">5,000+ orders backlog</div></div>
+  </div>
+
+  <!-- Section 1 — Popularity -->
+  <div class="section">
+    <div class="section-title">Fleet popularity — total deliveries &amp; backlog (thousands)</div>
+    <div class="legend">
+      <span><span class="dot" style="background:#378add"></span>Airbus</span>
+      <span><span class="dot" style="background:#ef9f27"></span>Boeing</span>
+    </div>
+    <div class="chart-wrap" style="height:320px"><canvas id="pop"></canvas></div>
+  </div>
+
+  <!-- Section 2 — Competitive pairs -->
+  <div class="section">
+    <div class="section-title">Head-to-head competitive models</div>
+    <table class="rival-table">
+      <thead><tr><th>Category</th><th>Airbus</th><th>Boeing</th><th>Range (nm)</th><th>Seats (typ.)</th><th>Fuel edge</th></tr></thead>
+      <tbody>
+        <tr><td>Narrow-body workhorse</td><td><span class="badge badge-a">A320neo</span></td><td><span class="badge badge-b">737 MAX 8</span></td><td>3,400 / 3,550</td><td>165 / 162</td><td><span class="win-a">A320neo +5%</span></td></tr>
+        <tr><td>Larger narrow-body</td><td><span class="badge badge-a">A321neo</span></td><td><span class="badge badge-b">737 MAX 10</span></td><td>4,000 / 3,300</td><td>180 / 188</td><td><span class="win-a">A321neo +8%</span></td></tr>
+        <tr><td>Small wide-body</td><td><span class="badge badge-a">A330-900neo</span></td><td><span class="badge badge-b">787-9</span></td><td>7,200 / 7,530</td><td>287 / 296</td><td><span class="win-b">787-9 +3%</span></td></tr>
+        <tr><td>Mid wide-body</td><td><span class="badge badge-a">A350-900</span></td><td><span class="badge badge-b">777X-9</span></td><td>8,100 / 7,285</td><td>315 / 426</td><td><span class="win-a">A350 +6%</span></td></tr>
+        <tr><td>Ultra-high capacity</td><td><span class="badge badge-a">A380</span></td><td><span class="badge badge-b">747-8</span></td><td>8,200 / 8,000</td><td>555 / 467</td><td><span class="win-a">A380 twin eng.</span></td></tr>
+        <tr><td>Regional jet</td><td><span class="badge badge-a">A220-300</span></td><td><span class="badge badge-b">737 MAX 7</span></td><td>3,400 / 3,850</td><td>130 / 138</td><td><span class="win-a">A220 +20%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 3 — Passenger Satisfaction -->
+  <div class="section">
+    <div class="section-title">Passenger satisfaction by aircraft model (Skytrax / JACDEC avg. score /10)</div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Airbus <span class="badge badge-a">cabin scores</span></h3>
+        <div id="sat-a"></div>
+      </div>
+      <div class="card">
+        <h3>Boeing <span class="badge badge-b">cabin scores</span></h3>
+        <div id="sat-b"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4 — Long haul -->
+  <div class="section">
+    <div class="section-title">Long-haul comparison — range vs passenger comfort index</div>
+    <div class="tab-btns">
+      <button class="tab-btn active" onclick="showLH('range')">Range</button>
+      <button class="tab-btn" onclick="showLH('comfort')">Comfort index</button>
+      <button class="tab-btn" onclick="showLH('efficiency')">Fuel efficiency</button>
+    </div>
+    <div class="chart-wrap" style="height:300px"><canvas id="lh"></canvas></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const A_COLOR = '#378add';
+const B_COLOR = '#ef9f27';
+
+new Chart(document.getElementById('pop'), {
+  type:'bar',
+  data:{
+    labels:['A220','A320ceo/neo','A321neo','A330neo','A350','A380','737NG','737 MAX','767','777','777X','787'],
+    datasets:[
+      {label:'Airbus',data:[900,9500,4200,1800,1100,251,0,0,0,0,0,0],backgroundColor:A_COLOR,borderRadius:3},
+      {label:'Boeing',data:[0,0,0,0,0,0,6800,5200,1200,2000,500,1500],backgroundColor:B_COLOR,borderRadius:3}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+c.raw.toLocaleString()+' orders'}}},
+    scales:{x:{ticks:{font:{size:11},autoSkip:false,maxRotation:40},grid:{display:false}},y:{ticks:{callback:v=>v>=1000?(v/1000)+'k':v,font:{size:11}},grid:{color:'rgba(128,128,128,0.1)'}}}
+  }
+});
+
+const satA = [{m:'A220',s:8.2},{m:'A320neo',s:7.8},{m:'A321neo',s:8.0},{m:'A330neo',s:8.4},{m:'A350-900',s:9.1},{m:'A380',s:9.3}];
+const satB = [{m:'737 MAX',s:7.2},{m:'737 MAX 10',s:7.4},{m:'767',s:7.6},{m:'777-300ER',s:8.6},{m:'777X',s:8.8},{m:'787-9',s:9.0}];
+function renderSat(data, containerId, color){
+  const el = document.getElementById(containerId);
+  data.forEach(d=>{
+    el.innerHTML += `<div class="sat-row"><div class="sat-label">${d.m}</div><div class="bar-bg"><div class="bar-fill" style="width:${d.s*10}%;background:${color}"></div></div><div class="sat-score">${d.s}</div></div>`;
+  });
+}
+renderSat(satA,'sat-a',A_COLOR);
+renderSat(satB,'sat-b',B_COLOR);
+
+const lhData = {
+  range:{
+    labels:['A330-900neo','A350-900','A350-1000','A380','787-9','787-10','777-300ER','777X-9'],
+    a:[7200,8100,8700,8200,0,0,0,0],
+    b:[0,0,0,0,7530,6430,7370,7285]
+  },
+  comfort:{
+    labels:['A330-900neo','A350-900','A350-1000','A380','787-9','787-10','777-300ER','777X-9'],
+    a:[7.8,8.9,8.7,9.3,0,0,0,0],
+    b:[0,0,0,0,9.0,8.5,8.2,8.8]
+  },
+  efficiency:{
+    labels:['A330-900neo','A350-900','A350-1000','A380','787-9','787-10','777-300ER','777X-9'],
+    a:[82,76,75,89,0,0,0,0],
+    b:[0,0,0,0,79,82,95,77]
+  }
+};
+const lhLabels = {range:'Range (nautical miles)',comfort:'Passenger comfort index /10',efficiency:'Fuel burn (L/100 seat-km, lower=better)'};
+let lhChart;
+function buildLH(key){
+  const d = lhData[key];
+  if(lhChart) lhChart.destroy();
+  lhChart = new Chart(document.getElementById('lh'),{
+    type:'bar',
+    data:{labels:d.labels,datasets:[
+      {label:'Airbus',data:d.a,backgroundColor:d.a.map(v=>v?A_COLOR:'transparent'),borderRadius:3},
+      {label:'Boeing',data:d.b,backgroundColor:d.b.map(v=>v?B_COLOR:'transparent'),borderRadius:3}
+    ]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw?' '+c.dataset.label+': '+c.raw:null}}},
+      scales:{x:{ticks:{font:{size:11},autoSkip:false,maxRotation:40},grid:{display:false}},y:{title:{display:true,text:lhLabels[key],font:{size:11},color:'#888'},ticks:{font:{size:11}},grid:{color:'rgba(128,128,128,0.1)'}}}
+    }
+  });
+}
+buildLH('range');
+function showLH(key){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  buildLH(key);
+}
+</script>
